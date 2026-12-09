@@ -1,0 +1,1362 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../lr1/report/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>ЛР2. Простой сайт на Django - Веб-программирование · Светлана Трусова · К3340</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no-2-django" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование · Светлана Трусова · К3340" class="md-header__button md-logo" aria-label="Веб-программирование · Светлана Трусова · К3340" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование · Светлана Трусова · К3340
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ЛР2. Простой сайт на Django
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование · Светлана Трусова · К3340" class="md-nav__button md-logo" aria-label="Веб-программирование · Светлана Трусова · К3340" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование · Светлана Трусова · К3340
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1. Работа с сокетами
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2. Простой сайт на Django
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2. Простой сайт на Django
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель и индивидуальный вариант
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-2123" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Практические работы 2.1–2.3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Модель данных доски
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Обработка запроса
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Клиентские интерфейсы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Разграничение прав
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Интерфейсы на демонстрационных данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Сценарий демонстрации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Материалы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель и индивидуальный вариант
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-2123" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Практические работы 2.1–2.3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Модель данных доски
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Обработка запроса
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Клиентские интерфейсы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Разграничение прав
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Интерфейсы на демонстрационных данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Сценарий демонстрации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Материалы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no-2-django">Лабораторная работа № 2. Простой сайт на Django</h1>
+<p><strong>Выполнила</strong> Светлана Трусова, К3340.</p>
+<h2 id="_1">Цель и индивидуальный вариант</h2>
+<p>Освоить разработку сайта на Django с применением архитектуры MVC, шаблонизатора Jinja2 и СУБД PostgreSQL.</p>
+<p><strong>Вариант 2 — «Доска домашних заданий».</strong> Ученик регистрируется, просматривает задания по предметам, сдаёт текстовые ответы и просматривает оценки своего класса. Преподаватель оценивает ответы через Django-admin и на странице проверки работ.</p>
+<h2 id="1-2123">1. Практические работы 2.1–2.3</h2>
+<p>Практики разложены по папкам <code>task_2.1</code>, <code>task_2.2</code> и <code>task_2.3</code>. В каждой папке есть свой <code>manage.py</code>, настройки и приложение <code>project_first_app</code>. У каждой практики отдельная база. Реестр содержит автовладельцев, автомобили, водительские удостоверения и историю владения.</p>
+<table>
+<thead>
+<tr>
+<th>Практика</th>
+<th>Реализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_2.1</code>. Проект, модели и администрирование</td>
+<td>Миграция создаёт четыре модели. В Django-admin можно добавлять владельцев, автомобили, удостоверения и периоды владения. Детальная страница владельца запрашивает запись по идентификатору, при отсутствии записи возвращает 404. Маршруты приложения подключены через <code>include()</code>.</td>
+</tr>
+<tr>
+<td><code>task_2.2</code>. Связи, представления и формы</td>
+<td><code>Car.owners</code> связывает автомобили и владельцев через <code>Ownership</code>, где хранятся даты покупки и продажи. Список владельцев и их создание реализованы функциями. Список, карточка, добавление, изменение и удаление автомобилей реализованы классами <code>ListView</code>, <code>DetailView</code>, <code>CreateView</code>, <code>UpdateView</code>, <code>DeleteView</code>.</td>
+</tr>
+<tr>
+<td><code>task_2.3</code>. Расширение пользователя</td>
+<td><code>CarOwner</code> на основе <code>AbstractUser</code> получает дополнительные поля. Форма и Django-admin показывают дату рождения, номер паспорта, домашний адрес и национальность. Внешние ключи к пользователю используют <code>settings.AUTH_USER_MODEL</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Период владения проверяется в форме. Для одного автомобиля периоды с разными владельцами могут соприкасаться на дате передачи, пересечение отклоняется. Демонстрационный набор содержит шесть владельцев и семь автомобилей. У первых двух владельцев по три периода владения. Паспортные данные и адрес доступны владельцу записи и сотруднику.</p>
+<details class="info">
+<summary>Практика 2.1. Базовые модели реестра</summary>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractUser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">F</span><span class="p">,</span> <span class="n">Q</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CarOwner</span><span class="p">(</span><span class="n">AbstractUser</span><span class="p">):</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">display_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_full_name</span><span class="p">()</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">username</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"last_name"</span><span class="p">,</span> <span class="s2">"first_name"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"владелец автомобиля"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"владельцы автомобилей"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">display_name</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">license_plate</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"госномер"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">brand</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"марка"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"модель"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">color</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"цвет"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"brand"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"license_plate"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"автомобиль"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"автомобили"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">brand</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2"> · </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">license_plate</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DrivingLicense</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Category</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">TextChoices</span><span class="p">):</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"A — мотоциклы"</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"B — легковые автомобили"</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"C — грузовые автомобили"</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"D — автобусы"</span>
+        <span class="n">BE</span> <span class="o">=</span> <span class="s2">"BE"</span><span class="p">,</span> <span class="s2">"BE — легковые автомобили с прицепом"</span>
+
+    <span class="n">owner</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">AUTH_USER_MODEL</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"владелец"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"driving_licenses"</span><span class="p">,</span>
+        <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">number</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"номер удостоверения"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">category</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"категория"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">Category</span><span class="o">.</span><span class="n">choices</span><span class="p">)</span>
+    <span class="n">issued_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s2">"дата выдачи"</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"водительское удостоверение"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"водительские удостоверения"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">number</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Ownership</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">owner</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">AUTH_USER_MODEL</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"владелец"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"ownerships"</span><span class="p">,</span>
+        <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">car</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">Car</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"автомобиль"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"ownerships"</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">started_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s2">"дата начала владения"</span><span class="p">)</span>
+    <span class="n">ended_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s2">"дата продажи"</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"started_on"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"период владения"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"периоды владения"</span>
+        <span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">models</span><span class="o">.</span><span class="n">CheckConstraint</span><span class="p">(</span>
+                <span class="n">check</span><span class="o">=</span><span class="n">Q</span><span class="p">(</span><span class="n">ended_on__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">ended_on__gt</span><span class="o">=</span><span class="n">F</span><span class="p">(</span><span class="s2">"started_on"</span><span class="p">)),</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"car_ownership_date_order"</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">clean</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ended_on</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">started_on</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">ended_on</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">started_on</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">({</span><span class="s2">"ended_on"</span><span class="p">:</span> <span class="s2">"Дата продажи должна быть позже даты покупки."</span><span class="p">})</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">car_id</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">started_on</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">periods</span> <span class="o">=</span> <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">car_id</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">car_id</span><span class="p">)</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+        <span class="n">periods</span> <span class="o">=</span> <span class="n">periods</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">ended_on__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">ended_on__gt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">started_on</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ended_on</span><span class="p">:</span>
+            <span class="n">periods</span> <span class="o">=</span> <span class="n">periods</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">started_on__lt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ended_on</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">periods</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"Этот автомобиль уже закреплён за владельцем в указанный период."</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">car</span><span class="si">}</span><span class="s2"> — </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">owner</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+</details>
+<details class="info">
+<summary>Практика 2.2. Представления реестра</summary>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">messages</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth</span><span class="w"> </span><span class="kn">import</span> <span class="n">logout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">login_required</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">UserPassesTestMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_object_or_404</span><span class="p">,</span> <span class="n">redirect</span><span class="p">,</span> <span class="n">render</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse_lazy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.views.decorators.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">require_http_methods</span><span class="p">,</span> <span class="n">require_POST</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.views.generic</span><span class="w"> </span><span class="kn">import</span> <span class="n">CreateView</span><span class="p">,</span> <span class="n">DeleteView</span><span class="p">,</span> <span class="n">DetailView</span><span class="p">,</span> <span class="n">ListView</span><span class="p">,</span> <span class="n">UpdateView</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">CarForm</span><span class="p">,</span> <span class="n">OwnerForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Car</span><span class="p">,</span> <span class="n">CarOwner</span>
+
+
+<span class="nd">@login_required</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">owners</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"practice/owners.html"</span><span class="p">,</span> <span class="p">{</span>
+        <span class="s2">"owners"</span><span class="p">:</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">is_staff</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="p">})</span>
+
+
+<span class="nd">@login_required</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">owner_detail</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
+    <span class="n">owner</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s2">"driving_licenses"</span><span class="p">),</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
+    <span class="n">periods</span> <span class="o">=</span> <span class="n">owner</span><span class="o">.</span><span class="n">ownerships</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s2">"car"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"practice/owner_detail.html"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"owner"</span><span class="p">:</span> <span class="n">owner</span><span class="p">,</span> <span class="s2">"periods"</span><span class="p">:</span> <span class="n">periods</span><span class="p">})</span>
+
+
+<span class="nd">@require_http_methods</span><span class="p">([</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_owner</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="n">form</span> <span class="o">=</span> <span class="n">OwnerForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">POST</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span> <span class="ow">and</span> <span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">():</span>
+        <span class="n">form</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"Аккаунт владельца создан."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"practice:owners"</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span> <span class="k">else</span> <span class="s2">"practice:login"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"practice/form.html"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"form"</span><span class="p">:</span> <span class="n">form</span><span class="p">,</span> <span class="s2">"heading"</span><span class="p">:</span> <span class="s2">"Новый владелец"</span><span class="p">})</span>
+
+
+<span class="nd">@require_POST</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sign_out</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="n">logout</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"practice:login"</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CarList</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">ListView</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Car</span>
+    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"practice/cars.html"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CarDetail</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">DetailView</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Car</span>
+    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"practice/car_detail.html"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_queryset</span><span class="p">()</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s2">"ownerships__owner"</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">StaffRequiredMixin</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">UserPassesTestMixin</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_func</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_staff</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CarCreate</span><span class="p">(</span><span class="n">StaffRequiredMixin</span><span class="p">,</span> <span class="n">CreateView</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Car</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">CarForm</span>
+    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"practice/form.html"</span>
+    <span class="n">extra_context</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"heading"</span><span class="p">:</span> <span class="s2">"Новый автомобиль"</span><span class="p">}</span>
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span><span class="s2">"practice:cars"</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CarUpdate</span><span class="p">(</span><span class="n">StaffRequiredMixin</span><span class="p">,</span> <span class="n">UpdateView</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Car</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">CarForm</span>
+    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"practice/form.html"</span>
+    <span class="n">extra_context</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"heading"</span><span class="p">:</span> <span class="s2">"Редактирование автомобиля"</span><span class="p">}</span>
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span><span class="s2">"practice:cars"</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CarDelete</span><span class="p">(</span><span class="n">StaffRequiredMixin</span><span class="p">,</span> <span class="n">DeleteView</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Car</span>
+    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"practice/car_delete.html"</span>
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span><span class="s2">"practice:cars"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<details class="info">
+<summary>Практика 2.3. Модели с расширенным профилем владельца</summary>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractUser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">F</span><span class="p">,</span> <span class="n">Q</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CarOwner</span><span class="p">(</span><span class="n">AbstractUser</span><span class="p">):</span>
+    <span class="n">birth_date</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s2">"дата рождения"</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">passport_number</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"номер паспорта"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">home_address</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"домашний адрес"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">nationality</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"национальность"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">display_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_full_name</span><span class="p">()</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">username</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"last_name"</span><span class="p">,</span> <span class="s2">"first_name"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"владелец автомобиля"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"владельцы автомобилей"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">display_name</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">license_plate</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"госномер"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">brand</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"марка"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"модель"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">color</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"цвет"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">owners</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">AUTH_USER_MODEL</span><span class="p">,</span> <span class="n">through</span><span class="o">=</span><span class="s2">"Ownership"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"cars"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"brand"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"license_plate"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"автомобиль"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"автомобили"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">brand</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2"> · </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">license_plate</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DrivingLicense</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Category</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">TextChoices</span><span class="p">):</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"A — мотоциклы"</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"B — легковые автомобили"</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"C — грузовые автомобили"</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"D — автобусы"</span>
+        <span class="n">BE</span> <span class="o">=</span> <span class="s2">"BE"</span><span class="p">,</span> <span class="s2">"BE — легковые автомобили с прицепом"</span>
+
+    <span class="n">owner</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">AUTH_USER_MODEL</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"владелец"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"driving_licenses"</span><span class="p">,</span>
+        <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">number</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"номер удостоверения"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">category</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"категория"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">Category</span><span class="o">.</span><span class="n">choices</span><span class="p">)</span>
+    <span class="n">issued_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s2">"дата выдачи"</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"водительское удостоверение"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"водительские удостоверения"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">number</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Ownership</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">owner</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">AUTH_USER_MODEL</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"владелец"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"ownerships"</span><span class="p">,</span>
+        <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">car</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">Car</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"автомобиль"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"ownerships"</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">started_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s2">"дата начала владения"</span><span class="p">)</span>
+    <span class="n">ended_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s2">"дата продажи"</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"started_on"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"период владения"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"периоды владения"</span>
+        <span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">models</span><span class="o">.</span><span class="n">CheckConstraint</span><span class="p">(</span>
+                <span class="n">check</span><span class="o">=</span><span class="n">Q</span><span class="p">(</span><span class="n">ended_on__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">ended_on__gt</span><span class="o">=</span><span class="n">F</span><span class="p">(</span><span class="s2">"started_on"</span><span class="p">)),</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"car_ownership_date_order"</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">clean</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ended_on</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">started_on</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">ended_on</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">started_on</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">({</span><span class="s2">"ended_on"</span><span class="p">:</span> <span class="s2">"Дата продажи должна быть позже даты покупки."</span><span class="p">})</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">car_id</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">started_on</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">periods</span> <span class="o">=</span> <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">car_id</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">car_id</span><span class="p">)</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+        <span class="n">periods</span> <span class="o">=</span> <span class="n">periods</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">ended_on__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">ended_on__gt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">started_on</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ended_on</span><span class="p">:</span>
+            <span class="n">periods</span> <span class="o">=</span> <span class="n">periods</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">started_on__lt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ended_on</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">periods</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"Этот автомобиль уже закреплён за владельцем в указанный период."</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">car</span><span class="si">}</span><span class="s2"> — </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">owner</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+</details>
+<h2 id="2">2. Модель данных доски</h2>
+<p>Исходники доски находятся в <code>laboratory_work_2/django_project</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Назначение и связи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SchoolClass</code></td>
+<td>Учебный класс с уникальным названием. Один класс объединяет многих учеников и содержит много заданий.</td>
+</tr>
+<tr>
+<td><code>User</code></td>
+<td>Пользователь на основе <code>AbstractUser</code>. Ученик относится к одному классу. Преподаватель обозначен флагом <code>is_staff</code> и может вести несколько заданий.</td>
+</tr>
+<tr>
+<td><code>Subject</code></td>
+<td>Дисциплина с уникальным названием. На одну дисциплину приходится несколько заданий.</td>
+</tr>
+<tr>
+<td><code>Assignment</code></td>
+<td>Название, предмет, преподаватель, класс, дата выдачи, срок сдачи, текст и сведения о штрафах.</td>
+</tr>
+<tr>
+<td><code>Submission</code></td>
+<td>Связывает ученика с заданием. Хранит текст ответа, дату и время сдачи, оценку от 2 до 5.</td>
+</tr>
+</tbody>
+</table>
+<p>Миграция задаёт внешние ключи, порядок дат задания, допустимые оценки и уникальность пары «задание — ученик». Для заданий есть составной индекс по классу и сроку сдачи. Дата и время ответа заполняются сервером. Просрочка вычисляется по дате сдачи и сроку задания. Штрафы описываются текстом, а итоговую оценку ставит преподаватель.</p>
+<details class="info">
+<summary>Модели и ограничения</summary>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractUser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">F</span><span class="p">,</span> <span class="n">Q</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">timezone</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SchoolClass</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"класс"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"класс"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"классы"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">AbstractUser</span><span class="p">):</span>
+    <span class="n">school_class</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">SchoolClass</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"класс"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"students"</span><span class="p">,</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">PROTECT</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">display_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_full_name</span><span class="p">()</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">username</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Subject</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"название"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"предмет"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"предметы"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Assignment</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">title</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s2">"название"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+    <span class="n">school_class</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">SchoolClass</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"класс"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"assignments"</span><span class="p">,</span>
+        <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">PROTECT</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">subject</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">Subject</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"предмет"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"assignments"</span><span class="p">,</span>
+        <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">PROTECT</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">teacher</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">AUTH_USER_MODEL</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"преподаватель"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"assignments"</span><span class="p">,</span>
+        <span class="n">limit_choices_to</span><span class="o">=</span><span class="p">{</span><span class="s2">"is_staff"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">PROTECT</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">issued_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s2">"дата выдачи"</span><span class="p">)</span>
+    <span class="n">due_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s2">"срок сдачи"</span><span class="p">)</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">(</span><span class="s2">"текст задания"</span><span class="p">)</span>
+    <span class="n">penalties</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">(</span><span class="s2">"штрафы"</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"due_on"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"домашнее задание"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"домашние задания"</span>
+        <span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">models</span><span class="o">.</span><span class="n">CheckConstraint</span><span class="p">(</span>
+                <span class="n">check</span><span class="o">=</span><span class="n">Q</span><span class="p">(</span><span class="n">due_on__gte</span><span class="o">=</span><span class="n">F</span><span class="p">(</span><span class="s2">"issued_on"</span><span class="p">)),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"homework_valid_period"</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">]</span>
+        <span class="n">indexes</span> <span class="o">=</span> <span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"school_class"</span><span class="p">,</span> <span class="s2">"due_on"</span><span class="p">])]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">clean</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">issued_on</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">due_on</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">due_on</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">issued_on</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">({</span><span class="s2">"due_on"</span><span class="p">:</span> <span class="s2">"Срок сдачи не может быть раньше даты выдачи."</span><span class="p">})</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">accepts_submissions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">issued_on</span> <span class="o">&lt;=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">localdate</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">title</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Submission</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Grade</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">IntegerChoices</span><span class="p">):</span>
+        <span class="n">FAIL</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"2"</span>
+        <span class="n">PASS</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"3"</span>
+        <span class="n">GOOD</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"4"</span>
+        <span class="n">EXCELLENT</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"5"</span>
+
+    <span class="n">assignment</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">Assignment</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"задание"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"submissions"</span><span class="p">,</span>
+        <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">student</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">AUTH_USER_MODEL</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">"ученик"</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s2">"submissions"</span><span class="p">,</span>
+        <span class="n">limit_choices_to</span><span class="o">=</span><span class="p">{</span><span class="s2">"is_staff"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"school_class__isnull"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+        <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">(</span><span class="s2">"ответ"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">10000</span><span class="p">)</span>
+    <span class="n">submitted_at</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="s2">"дата сдачи"</span><span class="p">,</span> <span class="n">auto_now_add</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">grade</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">PositiveSmallIntegerField</span><span class="p">(</span>
+        <span class="s2">"оценка"</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">Grade</span><span class="o">.</span><span class="n">choices</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"-submitted_at"</span><span class="p">,</span> <span class="s2">"-pk"</span><span class="p">]</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"ответ ученика"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"ответы учеников"</span>
+        <span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">models</span><span class="o">.</span><span class="n">UniqueConstraint</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"assignment"</span><span class="p">,</span> <span class="s2">"student"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"homework_one_answer"</span><span class="p">),</span>
+            <span class="n">models</span><span class="o">.</span><span class="n">CheckConstraint</span><span class="p">(</span>
+                <span class="n">check</span><span class="o">=</span><span class="n">Q</span><span class="p">(</span><span class="n">grade__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">grade__in</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]),</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"homework_grade_range"</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">clean</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">assignment_id</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">student_id</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="o">.</span><span class="n">school_class_id</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">assignment</span><span class="o">.</span><span class="n">school_class_id</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">({</span><span class="s2">"student"</span><span class="p">:</span> <span class="s2">"Ученик должен быть из класса задания."</span><span class="p">})</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">late</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">timezone</span><span class="o">.</span><span class="n">localdate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">submitted_at</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">assignment</span><span class="o">.</span><span class="n">due_on</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">assignment</span><span class="si">}</span><span class="s2"> — </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="o">.</span><span class="n">display_name</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+</details>
+<h2 id="3">3. Обработка запроса</h2>
+<p>В терминологии MVC, <code>models.py</code> описывает данные, HTML-шаблоны Jinja2 формируют представление, а <code>urls.py</code> и обработчики <code>views.py</code> отвечают за маршрутизацию и логику контроллера. За проверку форм отвечает <code>forms.py</code>. Обработчик получает данные через Django ORM, готовит контекст и передаёт его в шаблон. Django-admin использует собственные шаблоны Django, подключённые вторым шаблонным движком.</p>
+<h2 id="4">4. Клиентские интерфейсы</h2>
+<table>
+<thead>
+<tr>
+<th>Интерфейс</th>
+<th>Маршрут</th>
+<th>Что можно сделать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Доска</td>
+<td><code>/</code></td>
+<td>Просмотреть задания, искать по названию и тексту, фильтровать по предмету и сроку. В списке шесть заданий на страницу.</td>
+</tr>
+<tr>
+<td>Карточка задания</td>
+<td><code>/assignments/&lt;id&gt;/</code></td>
+<td>Посмотреть преподавателя, предмет, класс, период выполнения, задание и штрафы. Ученик может сдать текстовый ответ и увидеть свою оценку.</td>
+</tr>
+<tr>
+<td>Регистрация</td>
+<td><code>/register/</code></td>
+<td>Указать имя, фамилию, логин, пароль и выбрать класс. Пользователь сразу входит как ученик.</td>
+</tr>
+<tr>
+<td>Вход</td>
+<td><code>/login/</code></td>
+<td>Войти в существующий аккаунт. Кнопка «Выйти» завершает сессию.</td>
+</tr>
+<tr>
+<td>Журнал оценок</td>
+<td><code>/journal/</code></td>
+<td>Посмотреть таблицу всего класса. Строки — ученики, столбцы — задания. Есть поиск по имени, фильтр по дисциплине и пагинация.</td>
+</tr>
+<tr>
+<td>Проверка работ</td>
+<td><code>/review/</code></td>
+<td>Преподаватель ищет ответы, фильтрует их по статусу и переходит к выставлению оценки.</td>
+</tr>
+<tr>
+<td>Оценивание</td>
+<td><code>/review/&lt;id&gt;/</code></td>
+<td>Преподаватель читает ответ, видит срок сдачи и выбирает оценку.</td>
+</tr>
+<tr>
+<td>Django-admin</td>
+<td><code>/admin/</code></td>
+<td>Преподаватель выставляет оценку через форму изменения ответа. Суперпользователь управляет также учебными сущностями и аккаунтами.</td>
+</tr>
+</tbody>
+</table>
+<p>Фильтры передаются параметрами GET. При смене страницы выбранные параметры сохраняются. Собственные CSS-стили задают сетку карточек, оформление форм и таблиц. На узком экране карточки выстраиваются в столбец, широкая таблица прокручивается по горизонтали.</p>
+<h2 id="5">5. Разграничение прав</h2>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Доступ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Гость</td>
+<td>Доска опубликованных заданий, карточки, вход и регистрация.</td>
+</tr>
+<tr>
+<td>Ученик</td>
+<td>Задания своего класса, сдача собственного ответа, собственная работа и общий журнал своего класса.</td>
+</tr>
+<tr>
+<td>Преподаватель</td>
+<td>Журнал с выбором класса, список ответов на свои задания и их оценивание в клиентском интерфейсе. При наличии разрешений Django — те же ответы в Django-admin.</td>
+</tr>
+<tr>
+<td>Суперпользователь</td>
+<td>Просмотр и оценивание ответов всех преподавателей, управление данными в Django-admin.</td>
+</tr>
+</tbody>
+</table>
+<p>Jinja2 показывает пункт «Проверка работ» и кнопку «Посмотреть ответы» через проверку <code>user.is_staff</code>. На сервере право проверяется повторно. При прямом запросе ученика к оцениванию сервер возвращает 403, при запросе преподавателя к ответу другого преподавателя — 404. Подмена параметра класса не меняет класс журнала ученика. Для POST-форм используется CSRF-токен.</p>
+<details class="info">
+<summary>Маршруты сайта</summary>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoginView</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">views</span>
+
+<span class="n">app_name</span> <span class="o">=</span> <span class="s2">"homework"</span>
+<span class="n">urlpatterns</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">views</span><span class="o">.</span><span class="n">board</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"board"</span><span class="p">),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">"assignments/&lt;int:pk&gt;/"</span><span class="p">,</span> <span class="n">views</span><span class="o">.</span><span class="n">assignment_detail</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"assignment"</span><span class="p">),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">"register/"</span><span class="p">,</span> <span class="n">views</span><span class="o">.</span><span class="n">register</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"register"</span><span class="p">),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">"login/"</span><span class="p">,</span> <span class="n">LoginView</span><span class="o">.</span><span class="n">as_view</span><span class="p">(</span>
+        <span class="n">template_name</span><span class="o">=</span><span class="s2">"homework/login.html"</span><span class="p">,</span> <span class="n">template_engine</span><span class="o">=</span><span class="s2">"jinja2"</span><span class="p">,</span> <span class="n">redirect_authenticated_user</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"login"</span><span class="p">),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">"logout/"</span><span class="p">,</span> <span class="n">views</span><span class="o">.</span><span class="n">sign_out</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"logout"</span><span class="p">),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">"journal/"</span><span class="p">,</span> <span class="n">views</span><span class="o">.</span><span class="n">journal</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"journal"</span><span class="p">),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">"review/"</span><span class="p">,</span> <span class="n">views</span><span class="o">.</span><span class="n">review_queue</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"review_queue"</span><span class="p">),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">"review/&lt;int:pk&gt;/"</span><span class="p">,</span> <span class="n">views</span><span class="o">.</span><span class="n">grade_submission</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"grade_submission"</span><span class="p">),</span>
+<span class="p">]</span>
+</code></pre></div>
+</details>
+<details class="info">
+<summary>Настройка Django-admin</summary>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">admin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">UserAdmin</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Assignment</span><span class="p">,</span> <span class="n">SchoolClass</span><span class="p">,</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">Submission</span><span class="p">,</span> <span class="n">User</span>
+
+
+<span class="nd">@admin</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">User</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SchoolUserAdmin</span><span class="p">(</span><span class="n">UserAdmin</span><span class="p">):</span>
+    <span class="n">fieldsets</span> <span class="o">=</span> <span class="n">UserAdmin</span><span class="o">.</span><span class="n">fieldsets</span> <span class="o">+</span> <span class="p">((</span><span class="s2">"Обучение"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"fields"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"school_class"</span><span class="p">,)}),)</span>
+    <span class="n">list_display</span> <span class="o">=</span> <span class="n">UserAdmin</span><span class="o">.</span><span class="n">list_display</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"school_class"</span><span class="p">,)</span>
+    <span class="n">list_filter</span> <span class="o">=</span> <span class="n">UserAdmin</span><span class="o">.</span><span class="n">list_filter</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"school_class"</span><span class="p">,)</span>
+
+
+<span class="n">admin</span><span class="o">.</span><span class="n">site</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">SchoolClass</span><span class="p">)</span>
+<span class="n">admin</span><span class="o">.</span><span class="n">site</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Subject</span><span class="p">)</span>
+
+
+<span class="nd">@admin</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Assignment</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AssignmentAdmin</span><span class="p">(</span><span class="n">admin</span><span class="o">.</span><span class="n">ModelAdmin</span><span class="p">):</span>
+    <span class="n">list_display</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"title"</span><span class="p">,</span> <span class="s2">"subject"</span><span class="p">,</span> <span class="s2">"school_class"</span><span class="p">,</span> <span class="s2">"teacher"</span><span class="p">,</span> <span class="s2">"issued_on"</span><span class="p">,</span> <span class="s2">"due_on"</span><span class="p">)</span>
+    <span class="n">list_filter</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"school_class"</span><span class="p">,</span> <span class="s2">"subject"</span><span class="p">)</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"title"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">)</span>
+    <span class="n">date_hierarchy</span> <span class="o">=</span> <span class="s2">"issued_on"</span>
+
+
+<span class="nd">@admin</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Submission</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SubmissionAdmin</span><span class="p">(</span><span class="n">admin</span><span class="o">.</span><span class="n">ModelAdmin</span><span class="p">):</span>
+    <span class="n">list_display</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"assignment"</span><span class="p">,</span> <span class="s2">"student"</span><span class="p">,</span> <span class="s2">"submitted_at"</span><span class="p">,</span> <span class="s2">"grade"</span><span class="p">)</span>
+    <span class="n">list_filter</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"assignment__school_class"</span><span class="p">,</span> <span class="s2">"grade"</span><span class="p">)</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"assignment__title"</span><span class="p">,</span> <span class="s2">"student__username"</span><span class="p">,</span> <span class="s2">"student__last_name"</span><span class="p">)</span>
+    <span class="n">readonly_fields</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"assignment"</span><span class="p">,</span> <span class="s2">"student"</span><span class="p">,</span> <span class="s2">"answer"</span><span class="p">,</span> <span class="s2">"submitted_at"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+        <span class="n">queryset</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_queryset</span><span class="p">(</span><span class="n">request</span><span class="p">)</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s2">"assignment"</span><span class="p">,</span> <span class="s2">"student"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">queryset</span>
+        <span class="k">return</span> <span class="n">queryset</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">assignment__teacher</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_add_permission</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_delete_permission</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span> <span class="ow">and</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">has_delete_permission</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">form</span><span class="p">,</span> <span class="n">change</span><span class="p">):</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"grade"</span><span class="p">])</span>
+
+
+<span class="n">admin</span><span class="o">.</span><span class="n">site</span><span class="o">.</span><span class="n">site_header</span> <span class="o">=</span> <span class="s2">"Доска домашних заданий · администрирование"</span>
+</code></pre></div>
+</details>
+<h2 id="6">6. Интерфейсы на демонстрационных данных</h2>
+<details class="info">
+<summary>Доска, поиск и пагинация</summary>
+<p><img alt="Доска со списком заданий и фильтрами" src="../images/board.png" /></p>
+<p><img alt="Вторая страница заданий по информатике" src="../images/board-filtered.png" /></p>
+</details>
+<details class="info">
+<summary>Регистрация и вход</summary>
+<p><img alt="Форма регистрации ученика" src="../images/register.png" /></p>
+<p><img alt="Форма входа" src="../images/login.png" /></p>
+</details>
+<details class="info">
+<summary>Карточка задания и сдача ответа</summary>
+<p><img alt="Условие задания и форма текстового ответа" src="../images/assignment.png" /></p>
+<p><img alt="Карточка с сохранённым ответом ученика" src="../images/submitted.png" /></p>
+</details>
+<details class="info">
+<summary>Журнал оценок</summary>
+<p><img alt="Таблица оценок класса 9А с фильтром по математике" src="../images/journal.png" /></p>
+</details>
+<details class="info">
+<summary>Клиентский интерфейс преподавателя и Django-admin</summary>
+<p><img alt="Список работ, которые ожидают проверки" src="../images/review.png" /></p>
+<p><img alt="Карточка проверки с ответом ученика" src="../images/grade.png" /></p>
+<p><img alt="Редактирование оценки в Django-admin" src="../images/django-admin.png" /></p>
+</details>
+<details class="info">
+<summary>Практики 2.1–2.3. Реестр автовладельцев</summary>
+<p><img alt="Карточка пользователя и история владения автомобилями" src="../images/practice-owner.png" /></p>
+<p><img alt="Список автомобилей с кнопкой добавления" src="../images/practice-cars.png" /></p>
+<p><img alt="Форма создания владельца с дополнительными полями" src="../images/practice-registration.png" /></p>
+</details>
+<h2 id="7">7. Сценарий демонстрации</h2>
+<ol>
+<li>Запустить PostgreSQL, перейти в папку <code>django_project</code>, применить миграции и наполнить доску командой <code>python manage.py seed_demo</code>.</li>
+<li>Войти на сайт новым учеником 9А. Найти задание по предмету или фразе, открыть карточку и сдать текст.</li>
+<li>Под преподавателем <code>demo_teacher</code> открыть «Проверку работ», найти ответ и поставить оценку. Открыть тот же ответ в Django-admin и изменить оценку.</li>
+<li>Вернуться под учеником и проверить оценку в карточке и журнале 9А. В журнале прочерк показывает отсутствие оценки.</li>
+<li>В папке каждой практики выполнить <code>python manage.py runserver</code> после настройки её базы. В <code>task_2.1</code> показать карточку владельца и администрирование, в <code>task_2.2</code> — операции с автомобилями, в <code>task_2.3</code> — дополнительные поля профиля и форму создания владельца.</li>
+</ol>
+<h2 id="8">8. Проверка</h2>
+<p>Все четыре проекта проверены на Python 3.10, Django 3.2.25 и PostgreSQL 18.3. Django подключается к каждой базе, неприменённых миграций нет. Для доски проверены регистрация, поиск, сдача текстового ответа, запрет оценивания для ученика, оценивание через страницу преподавателя и Django-admin, обновление журнала и защита от повторной сдачи. Для практик проверены список и карточка владельца, а в 2.2 и 2.3 также добавление владельца, создание, изменение и удаление автомобиля.</p>
+<h2 id="_2">Вывод</h2>
+<p>Реализован сайт для публикации домашних заданий, сдачи текстовых ответов и ведения журнала оценок. Для преподавателя предусмотрены два интерфейса оценивания. Практики 2.1–2.3 продемонстрировали связи между моделями, работу функциональных и классовых представлений и расширение модели пользователя.</p>
+<h2 id="_3">Материалы</h2>
+<ul>
+<li><a href="https://books.ifmo.ru/file/pdf/3521.pdf#page=31">Практикум ИТМО по веб-разработке, разделы 2.1–2.3</a></li>
+<li><a href="https://docs.djangoproject.com/en/3.2/topics/templates/">Django 3.2. Шаблоны и поддержка Jinja2</a></li>
+<li><a href="https://docs.djangoproject.com/en/3.2/topics/auth/customizing/">Django 3.2. Настройка модели пользователя</a></li>
+<li><a href="https://www.mkdocs.org/user-guide/configuration/">MkDocs. Настройка проекта</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
